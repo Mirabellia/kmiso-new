@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>K.miso</title>
+<meta name="claude:search" content="K.miso is a Korean language learning game for Russian speakers. Players study lessons 1 to 6 with theory notes and flip flashcards, take vocabulary tests and grammar practice, and compete for first, second and third place on a leaderboard. It has a pink sakura theme and a moon theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&family=Gowun+Dodum&display=swap">
+<style>
+:root{--bg:#ffe9f1;--bg2:#ffcfe2;--card:#fff;--ink:#4a1636;--mut:#9b5575;--ac:#ff5c9a;--ac2:#b8326e;--soft:#ffc2d9;--ok:#2fa56b;--no:#d9435a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=moon]{--bg:#14122b;--bg2:#241f4d;--card:#201d44;--ink:#ece9ff;--mut:#a9a3d6;--ac:#b9a7ff;--ac2:#ffd98a;--soft:#3a3570;--ok:#6fe0a6;--no:#ff8a9c}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Nunito','Gowun Dodum',system-ui,sans-serif;background-image:radial-gradient(circle at 85% -5%,var(--bg2),transparent 55%),radial-gradient(circle at -10% 105%,var(--bg2),transparent 50%);background-attachment:fixed}
+:root[data-theme=moon] body{background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fffa 50%,transparent),radial-gradient(1px 1px at 78% 14%,#fffa 50%,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff9 50%,transparent),radial-gradient(1px 1px at 90% 60%,#fff9 50%,transparent),radial-gradient(1px 1px at 25% 90%,#fff8 50%,transparent),radial-gradient(circle at 85% -5%,var(--bg2),transparent 55%)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:900;font-size:44px;letter-spacing:-1px;line-height:1;margin:0;cursor:pointer}
+.logo b{color:var(--ac)}
+.logo i{font-style:normal;font-size:30px;margin-left:6px}
+.sub{color:var(--mut);margin:4px 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.tbtn{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 2px 0 var(--soft)}
+label{display:block;font-weight:700}
+input{width:100%;margin-top:6px;padding:12px 14px;border-radius:16px;border:2px solid var(--soft);background:var(--card);color:var(--ink);font:inherit}
+.lab{font-weight:900;margin:20px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{background:var(--card);border:2px solid var(--soft);border-radius:18px;padding:10px 6px;font-weight:900;font-size:20px;line-height:1.1}
+.chip small{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-top:2px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.on small{color:#fff}
+:root[data-theme=moon] .chip.on{color:#14122b}
+:root[data-theme=moon] .chip.on small{color:#14122b}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.act{background:var(--card);border-radius:22px;padding:16px 12px;text-align:left;font-weight:900;font-size:18px;box-shadow:0 4px 0 var(--soft)}
+.act small{display:block;font-weight:600;font-size:13px;color:var(--mut)}
+.act.main{background:var(--ac);color:#fff;grid-column:1/-1;box-shadow:0 4px 0 var(--ac2)}
+.act.main small{color:#fff}
+:root[data-theme=moon] .act.main,:root[data-theme=moon] .act.main small{color:#14122b}
+.msg{color:var(--no);font-weight:700;min-height:22px;margin:8px 0 0}
+.back{font-weight:700;color:var(--mut);padding:6px 0;margin-bottom:8px}
+.box{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 4px 0 var(--soft)}
+.box h3{margin:0 0 4px;font-size:20px;color:var(--ac2)}
+.ko{font-family:'Gowun Dodum','Nunito',sans-serif}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:8px 0 0;padding:0;list-style:none}
+.words b{font-family:'Gowun Dodum',sans-serif;font-size:17px}
+.words span{color:var(--mut);font-size:14px}
+.card{width:100%;min-height:240px;background:var(--card);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 0 var(--soft);margin:10px 0 14px;padding:20px;text-align:center}
+.card .big{font-size:48px;font-weight:700;font-family:'Gowun Dodum',sans-serif;line-height:1.2}
+.card .ru{font-size:30px;font-weight:900;color:var(--ac2)}
+.card small{color:var(--mut)}
+.row{display:flex;gap:10px}
+.row button{flex:1;background:var(--ac);color:#fff;border-radius:18px;padding:12px;font-weight:900;font-size:17px;box-shadow:0 4px 0 var(--ac2)}
+:root[data-theme=moon] .row button{color:#14122b}
+.row button.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--soft)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .3s}
+.q{font-size:34px;font-weight:700;text-align:center;margin:14px 0 18px;font-family:'Gowun Dodum','Nunito',sans-serif;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opt{background:var(--card);border:2px solid var(--soft);border-radius:18px;padding:13px;font-weight:700;font-size:17px}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--no);border-color:var(--no);color:#fff}
+:root[data-theme=moon] .opt.ok,:root[data-theme=moon] .opt.no{color:#14122b}
+.res{text-align:center}
+.res .score{font-size:72px;font-weight:900;color:var(--ac);line-height:1}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:14px 0}
+.pod div{background:var(--card);border-radius:20px 20px 8px 8px;text-align:center;padding:10px 4px;box-shadow:0 4px 0 var(--soft)}
+.pod .m{font-size:30px}
+.pod b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.pod .p1{padding-bottom:30px;background:var(--ac);color:#fff}
+.pod .p2{padding-bottom:14px}
+:root[data-theme=moon] .pod .p1{color:#14122b}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;justify-content:space-between;background:var(--card);border-radius:14px;padding:9px 14px;margin-bottom:6px}
+.me{outline:3px solid var(--ac2)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const L=[
+{n:1,t:"Знакомство",g:[["-이에요/예요","Вежливое окончание: после согласной -이에요, после гласной -예요. Пример: 학생이에요, 의사예요."],["은/는","Тематический показатель: после согласной 은, после гласной 는. Пример: 저는 학생이에요."]],
+v:"안녕하세요|Здравствуйте;반가워요|Рад(а) познакомиться;안녕히 가세요|До свидания (уходящему);안녕히 계세요|До свидания (остающемуся);한국|Корея;러시아|Россия;미국|США;카자흐스탄|Казахстан;영국|Великобритания;몽골|Монголия;일본|Япония;중국|Китай;독일|Германия;프랑스|Франция;학생|студент;선생님|учитель;회사원|служащий;의사|врач;가수|певец;경찰|полицейский;은행원|банковский работник;변호사|юрист;기자|журналист;요리사|повар"},
+{n:2,t:"Университет",g:[["이/가","Показатель подлежащего: после согласной 이, после гласной 가. Пример: 책상이 있어요."],["도","Частица «тоже, также». Пример: 저도 학생이에요."],["에 있어요/없어요","Местонахождение: 도서관에 있어요 (находится в библиотеке)."],["이/가 아니에요","Отрицание «не является»: 학생이 아니에요."]],
+v:"학교|школа, университет;도서관|библиотека;식당|столовая;병원|больница;은행|банк;우체국|почта;백화점|универмаг;강의실|аудитория;교실|класс;사무실|офис;화장실|туалет;운동장|стадион;책상|стол;의자|стул;사전|словарь;있어요|есть, находится;없어요|нет"},
+{n:3,t:"Повседневная жизнь",g:[["-아/어요","Вежливая форма глагола: основа на ㅏ/ㅗ + 아요, иначе + 어요. Пример: 가요, 먹어요."],["을/를","Показатель объекта: после согласной 을, после гласной 를. Пример: 커피를 마셔요."],["에서","Место действия: 도서관에서 공부해요."],["Чередование ㄷ","В некоторых глаголах ㄷ меняется на ㄹ: 듣다 → 들어요."]],
+v:"먹다|есть;마시다|пить;공부하다|учиться;가다|идти;오다|приходить;만나다|встречать;읽다|читать;보다|смотреть;일하다|работать;듣다|слушать;커피숍|кофейня;커피|кофе"},
+{n:4,t:"Числа и дни недели",g:[["부터~까지","«С … до …»: 월요일부터 금요일까지."],["에","Показатель времени и дательного падежа: 월요일에 가요."],["하고","«Вместе с»: 친구하고 가요."],["-고","Союз «и» между действиями: 먹고 마셔요."]],
+v:"월요일|понедельник;화요일|вторник;수요일|среда;목요일|четверг;금요일|пятница;토요일|суббота;일요일|воскресенье;오늘|сегодня;어제|вчера;내일|завтра;모레|послезавтра;그저께|позавчера;이번 주|эта неделя;지난주|прошлая неделя;다음 주|следующая неделя;주말|выходные"},
+{n:5,t:"Выходные",g:[["-았/었-","Прошедшее время: основа на ㅏ/ㅗ + 았, иначе + 었. Пример: 갔어요, 먹었어요, 했어요."],["안","Отрицание «не» перед глаголом: 안 가요."],["쯤","«Около, примерно»: 세 시쯤."],["에 가다","Движение к месту: 학교에 가요."]],
+v:"크다|большой;작다|маленький;많다|много;적다|мало;하다|делать;쉬다|отдыхать;여행|путешествие;영화|фильм;친구|друг"},
+{n:6,t:"Режим дня",g:[["-ㅂ니다/습니다","Официальная форма: после гласной -ㅂ니다, после согласной -습니다. Пример: 갑니다, 먹습니다. С существительными: 학생입니다."],["마다","«Каждый»: 주말마다."],["Числительные","Корейские числа 1-10: 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열."],["Выпадение ㄹ","Перед ㅂ, ㄴ, ㅅ буква ㄹ выпадает: 살다 → 삽니다."]],
+v:"하나|один;둘|два;셋|три;넷|четыре;다섯|пять;여섯|шесть;일곱|семь;여덟|восемь;아홉|девять;열|десять;스물|двадцать;서른|тридцать;마흔|сорок;쉰|пятьдесят;오전|до полудня;시간|время"}
+];
+L.forEach(l=>l.v=l.v.split(";").map(s=>s.split("|")));
+const G=[
+[1,"의사___",["이에요","예요"],"예요"],[1,"학생___",["이에요","예요"],"이에요"],[1,"한국 사람___",["이에요","예요"],"이에요"],[1,"카이라트___ 학생이에요.",["은","는"],"는"],[1,"제 이름___ 나기마예요.",["은","는"],"은"],
+[2,"책상___ 있어요.",["이","가"],"이"],[2,"의자___ 없어요.",["이","가"],"가"],[2,"도서관___ 책이 있어요.",["에","에서","를"],"에"],[2,"A: 저는 학생이에요. B: 저___ 학생이에요. (тоже)",["도","는","가"],"도"],[2,"사전이 ___. (не является)",["아니에요","없어요"],"아니에요"],
+[3,"먹다 →",["먹어요","먹아요"],"먹어요"],[3,"가다 →",["가요","가어요"],"가요"],[3,"공부하다 →",["공부해요","공부하어요"],"공부해요"],[3,"커피___ 마셔요.",["를","을"],"를"],[3,"도서관___ 공부해요. (место действия)",["에서","에"],"에서"],
+[4,"월요일___ 금요일까지",["부터","하고","에"],"부터"],[4,"친구___ 같이 가요. (вместе с)",["하고","까지"],"하고"],[4,"월요일___ 학교에 가요. (в понедельник)",["에","도"],"에"],[4,"먹___ 마셔요. (и)",["고","도"],"고"],
+[5,"가다 (прошедшее) →",["갔어요","갔었요"],"갔어요"],[5,"먹다 (прошедшее) →",["먹었어요","먹았어요"],"먹었어요"],[5,"하다 (прошедшее) →",["했어요","하었어요"],"했어요"],[5,"저는 커피를 ___ 마셔요. (не пью)",["안","도"],"안"],[5,"세 시___ 가요. (около)",["쯤","마다"],"쯤"],
+[6,"가다 (официально) →",["갑니다","갑습니다"],"갑니다"],[6,"먹다 (официально) →",["먹습니다","먹니다"],"먹습니다"],[6,"공부하다 (официально) →",["공부합니다","공부하습니다"],"공부합니다"],[6,"학생___ (официально)",["입니다","이에요"],"입니다"],[6,"주말___ 쉬어요. (каждые выходные)",["마다","부터"],"마다"]
+].map(x=>({l:x[0],q:x[1],o:x[2],a:x[3]}));
+const ALL=L.flatMap(l=>l.v);
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const app=document.getElementById("app");
+let S={name:"",sel:[1],mem:[]};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function theme(t){document.documentElement.dataset.theme=t;ls("kmiso-theme",t)}
+(function(){let t=ls("kmiso-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"moon":"pink";document.documentElement.dataset.theme=t})();
+function flip(){theme(document.documentElement.dataset.theme==="moon"?"pink":"moon");const b=document.getElementById("tb");if(b)b.textContent=tl()}
+const tl=()=>document.documentElement.dataset.theme==="moon"?"☀️ Светлая":"🌙 Лунная";
+const logo=()=>`<div class="top"><h1 class="logo" onclick="home()">K<b>.</b>miso<i>${document.documentElement.dataset.theme==="moon"?"🌙":"🌸"}</i></h1><button class="tbtn" id="tb" onclick="flip()">${tl()}</button></div>`;
+const back=()=>`<button class="back" onclick="home()">← Домой</button>`;
+const board=()=>ls("kmiso-board")||S.mem;
+function home(msg){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value;
+  app.innerHTML=`${logo()}<p class="sub">Корейский язык, уроки 1-6. Учись и попади в тройку лучших.</p>
+  <label>Твоё имя<input id="nm" maxlength="16" placeholder="Например, Назмира" value="${esc(S.name)}"></label>
+  <p class="lab">Выбери уроки</p>
+  <div class="chips">${L.map(l=>`<button class="chip ${S.sel.includes(l.n)?"on":""}" onclick="tg(${l.n})">${l.n}<small>${l.t}</small></button>`).join("")}</div>
+  <div class="acts">
+  <button class="act main" onclick="go('test')">Тест по словам<small>10 вопросов, 10 очков за ответ</small></button>
+  <button class="act" onclick="go('gram')">Грамматика<small>Выбери правильную форму</small></button>
+  <button class="act" onclick="go('cards')">Карточки<small>Нажми, чтобы перевернуть</small></button>
+  <button class="act" onclick="go('theory')">Теория<small>Правила и слова</small></button>
+  <button class="act" onclick="go('board')">Рейтинг<small>Кто на 1, 2, 3 месте</small></button></div>
+  <p class="msg" role="alert">${msg||""}</p>`;
+}
+function tg(n){const nm=document.getElementById("nm");if(nm)S.name=nm.value;const i=S.sel.indexOf(n);if(i>-1){if(S.sel.length>1)S.sel.splice(i,1)}else S.sel.push(n);home()}
+function go(m){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value.trim();
+  if((m==="test"||m==="gram")&&!S.name)return home("Сначала впиши своё имя, чтобы попасть в рейтинг.");
+  if(m==="theory")return theory();if(m==="cards")return cards();if(m==="board")return rating();
+  if(m==="test"){const pool=sh(L.filter(l=>S.sel.includes(l.n)).flatMap(l=>l.v)).slice(0,10);
+    return quiz(pool.map(w=>{const wr=sh(ALL.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1]);return{q:w[0],o:sh([w[1],...wr]),a:w[1]}}),"Тест")}
+  quiz(sh(G.filter(g=>S.sel.includes(g.l))).slice(0,10).map(g=>({q:g.q,o:sh(g.o),a:g.a})),"Грамматика");
+}
+function theory(){
+  app.innerHTML=`${logo()}${back()}`+L.filter(l=>S.sel.includes(l.n)).map(l=>`<div class="box"><h3>Урок ${l.n}. ${l.t}</h3>${l.g.map(g=>`<p><b class="ko">${esc(g[0])}</b><br>${esc(g[1])}</p>`).join("")}<ul class="words">${l.v.map(w=>`<li><b>${esc(w[0])}</b> <span>${esc(w[1])}</span></li>`).join("")}</ul></div>`).join("");
+}
+let C={d:[],i:0,f:false};
+function cards(){C={d:sh(L.filter(l=>S.sel.includes(l.n)).flatMap(l=>l.v)),i:0,f:false};drawCard()}
+function drawCard(){
+  const w=C.d[C.i];
+  app.innerHTML=`${logo()}${back()}<p class="sub">Карточка ${C.i+1} из ${C.d.length}</p>
+  <button class="card" onclick="C.f=!C.f;drawCard()" aria-label="Перевернуть карточку">${C.f?`<span class="ru">${esc(w[1])}</span><small>нажми, чтобы вернуть</small>`:`<span class="big">${esc(w[0])}</span><small>нажми, чтобы увидеть перевод</small>`}</button>
+  <div class="row"><button class="alt" onclick="C.i=(C.i+C.d.length-1)%C.d.length;C.f=false;drawCard()">← Назад</button><button onclick="C.i=(C.i+1)%C.d.length;C.f=false;drawCard()">Дальше →</button></div>`;
+}
+let Q={};
+function quiz(qs,mode){Q={qs,i:0,s:0,mode,done:false};drawQ()}
+function drawQ(){
+  const q=Q.qs[Q.i];
+  app.innerHTML=`${logo()}${back()}<p class="sub">${Q.mode}: вопрос ${Q.i+1} из ${Q.qs.length}</p><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}" onclick="pick(${k})">${esc(o)}</button>`).join("")}</div><div id="nx" style="margin-top:14px"></div>`;
+}
+function pick(k){
+  if(Q.done)return;Q.done=true;const q=Q.qs[Q.i];
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(q.o[k]===q.a)Q.s+=10;
+  const last=Q.i===Q.qs.length-1;
+  document.getElementById("nx").innerHTML=`<div class="row"><button onclick="${last?"finish()":"Q.i++;Q.done=false;drawQ()"}">${last?"Результат":"Дальше →"}</button></div>`;
+}
+function finish(){
+  const b=[...board()],e={n:S.name,s:Q.s,m:Q.mode,t:Date.now()};b.push(e);b.sort((x,y)=>y.s-x.s||x.t-y.t);
+  const top=b.slice(0,20);S.mem=top;ls("kmiso-board",top);
+  const r=top.indexOf(e)+1,max=Q.qs.length*10;
+  app.innerHTML=`${logo()}<div class="res box"><p class="sub">${esc(S.name)}, твой результат</p><div class="score">${Q.s}</div><p>из ${max} очков</p><p><b>${r>0?"Ты на "+r+" месте в рейтинге":"Пока не вошёл в двадцатку"}</b></p>
+  <div class="row"><button class="alt" onclick="home()">Домой</button><button onclick="go('${Q.mode==="Тест"?"test":"gram"}')">Ещё раз</button></div></div>`;
+}
+let rs=false;
+function rating(){
+  const b=board(),m=["🥇","🥈","🥉"],p=i=>b[i]?`<b>${esc(b[i].n)}</b><span>${b[i].s} очков</span>`:`<b>—</b><span>свободно</span>`;
+  app.innerHTML=`${logo()}${back()}<h2>Рейтинг</h2>
+  <div class="pod"><div class="p2"><span class="m">${m[1]}</span>${p(1)}</div><div class="p1"><span class="m">${m[0]}</span>${p(0)}</div><div class="p3"><span class="m">${m[2]}</span>${p(2)}</div></div>
+  <ul class="list">${b.slice(3,10).map((x,i)=>`<li><span>${i+4}. ${esc(x.n)}</span><b>${x.s}</b></li>`).join("")}</ul>
+  <div class="row" style="margin-top:14px"><button class="alt" onclick="clr()">${rs?"Точно сбросить?":"Сбросить рейтинг"}</button></div>`;
+}
+function clr(){if(!rs){rs=true;return rating()}rs=false;S.mem=[];ls("kmiso-board",[]);rating()}
+/* ---- v2: lessons 0-7, audio, pairs, online ---- */
+const add=(n,s)=>{const l=L.find(x=>x.n===n);s.split(";").forEach(p=>{const w=p.split("|");if(!l.v.some(x=>x[0]===w[0]))l.v.push(w)})};
+const uniq=a=>{const s=new Set();return a.filter(w=>!s.has(w[0])&&s.add(w[0]))};
+const poolSel=()=>uniq(L.filter(l=>S.sel.includes(l.n)).flatMap(l=>l.v));
+L.unshift({n:0,t:"Хангыль",g:[["Гласные","ㅏ а, ㅑ я, ㅓ о, ㅕ ё, ㅗ о, ㅛ ё, ㅜ у, ㅠ ю, ㅡ ы, ㅣ и. Пример: 오이, 우유."],["Согласные","ㄱ к/г, ㄴ н, ㄷ т/д, ㄹ р/л, ㅁ м, ㅂ п/б, ㅅ с, ㅇ (в начале без звука), ㅈ дж, ㅊ чх, ㅋ кх, ㅌ тх, ㅍ пх, ㅎ х. Слог = согласная + гласная: 바 + 지 = 바지."]],v:[]});
+L.push({n:7,t:"Семья",g:[["께서","Показатель подлежащего вежливой формы вместо 이/가, когда речь о старших: 할아버지께서 주무세요."],["-(으)시-","Аффикс вежливости: после гласной -시-, после согласной -으시-. 가다 → 가세요, 읽다 → 읽으세요."],["-지요?","Вежливое подтверждение «ведь так?»: 학생이지요?"],["Чередование 르","В основах на 르 перед -아/어요 появляется ㄹ: 모르다 → 몰라요."],["Вежливые слова","먹다 → 드시다/잡수시다, 자다 → 주무시다, 있다 → 계시다, 말하다 → 말씀하시다, 죽다 → 돌아가시다, 집 → 댁, 이름 → 성함, 생일 → 생신, 나이 → 연세, 밥 → 진지."]],v:[]});
+add(0,"오이|огурец;우유|молоко;모자|шапка;바지|брюки;치마|юбка;사과|яблоко;고기|мясо;시계|часы;휴지|туалетная бумага;돼지|свинья;의자|стул;포도|виноград;피자|пицца;기차|поезд;토끼|кролик");
+add(1,"회사|компания;법정|суд (зал суда)");
+add(2,"동아리방|клубная комната;랩실|лаборатория;시계|часы;창문|окно;칠판|доска;지우개|ластик;컴퓨터|компьютер;공책|тетрадь;연필|карандаш;가방|сумка, рюкзак;책|книга;여기|здесь;거기|там (у собеседника);저기|вон там;문|дверь;이것|это;그것|то;저것|вон то");
+add(3,"자다|спать;사다|покупать;쉬다|отдыхать;쇼핑하다|делать покупки;이야기하다|разговаривать;산책하다|гулять;운동하다|заниматься спортом;청소하다|убирать;집|дом;극장|кинотеатр;서점|книжный магазин;어디|где;언제|когда;누구|кто;무엇|что");
+add(4,"년|год;월|месяц;일 (день)|день;영, 공|ноль;일 (1)|один;이|два;삼|три;사|четыре;오|пять;육|шесть;칠|семь;팔|восемь;구|девять;십|десять;백|сто;천|тысяча;만|десять тысяч;평일|будни;일월|январь;이월|февраль;삼월|март;사월|апрель;오월|май;유월|июнь;칠월|июль;팔월|август;구월|сентябрь;시월|октябрь;십일월|ноябрь;십이월|декабрь");
+L.find(x=>x.n===5).v=[];
+add(5,"크다|большой;작다|маленький;많다|много;적다|мало;비싸다|дорогой;싸다|дешёвый;재미있다|интересный;재미없다|неинтересный;멋있다|классный, стильный;예쁘다|красивый;무슨|какой;어느|который");
+add(6,"열하나|11;열둘|12;열셋|13;열넷|14;열다섯|15;열여섯|16;열일곱|17;열여덟|18;열아홉|19;예순|60;일흔|70;여든|80;아흔|90;백|100;천|1000;만|10 000;살다|жить;팔다|продавать;놀다|играть, отдыхать;열다|открывать;만들다|делать, создавать;알다|знать;지금|сейчас;몇 시|который час;반|половина;분|минута");
+add(7,"할아버지|дедушка;할머니|бабушка;외할아버지|дедушка по маме;외할머니|бабушка по маме;아버지|отец;어머니|мать;형(오빠)|старший брат;누나(언니)|старшая сестра;나|я;남동생|младший брат;여동생|младшая сестра;먹다|есть;자다|спать;드시다|кушать (почтит.);잡수시다|кушать (почтит.);있다|быть, иметься;주무시다|спать (почтит.);말하다|говорить;계시다|находиться (почтит.);죽다|умирать;집|дом;말씀하시다|говорить (почтит.);돌아가시다|скончаться (почтит.);댁|дом (почтит.);이름|имя;성함|имя (почтит.);생일|день рождения;생신|день рождения (почтит.);나이|возраст;밥|еда, рис;연세|возраст (почтит.);진지|еда (почтит.)");
+[[7,"할아버지___ 주무세요.",["께서","이"],"께서"],[7,"먹다 (о старших) →",["드세요","먹어요"],"드세요"],[7,"자다 (о старших) →",["주무세요","자세요"],"주무세요"],[7,"이름 (о старших) →",["성함","나이"],"성함"],[7,"나이 (о старших) →",["연세","생신"],"연세"],[7,"생일 (о старших) →",["생신","생일"],"생신"],[7,"집 (о старших) →",["댁","밥"],"댁"],[7,"Старший брат (говорит мужчина) →",["형","누나","오빠"],"형"],[7,"Старшая сестра (говорит мужчина) →",["누나","언니"],"누나"],
+[2,"Предмет рядом с тобой →",["이것","그것","저것"],"이것"],[2,"Предмет далеко от обоих →",["저것","그것"],"저것"],[2,"Здесь →",["여기","저기"],"여기"],
+[3,"Где? →",["어디","언제","누구"],"어디"],[3,"Когда? →",["언제","무엇"],"언제"],[3,"Кто? →",["누구","어디"],"누구"],
+[4,"Июнь →",["유월","육월"],"유월"],[4,"Октябрь →",["시월","십월"],"시월"],
+[5,"비싸다 =",["дорогой","дешёвый"],"дорогой"],[5,"재미있다 =",["интересный","скучный"],"интересный"],[5,"예쁘다 =",["красивый","большой"],"красивый"],
+[6,"하나, 둘, 셋, ___ (4)",["넷","다섯"],"넷"],[6,"3:30 — 세 시 ___",["반","분"],"반"],[6,"살다 (официально) →",["삽니다","살습니다"],"삽니다"],[6,"만들다 (официально) →",["만듭니다","만들습니다"],"만듭니다"]
+].forEach(x=>G.push({l:x[0],q:x[1],o:x[2],a:x[3]}));
+document.head.insertAdjacentHTML("beforeend",`<style>.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tile{min-height:64px;background:var(--card);border:2px solid var(--soft);border-radius:16px;padding:6px;font-weight:700;font-size:15px}.tile.ko{font-family:'Gowun Dodum',sans-serif;font-size:19px}.tile.sel{border-color:var(--ac);background:var(--soft)}.tile.bad{background:var(--no);color:#fff}.tile.gone{visibility:hidden}.fb{font-weight:900;margin:0 0 10px}.fb.y{color:var(--ok)}.fb.n{color:var(--no)}.words li{cursor:pointer}.spk{margin-top:8px}</style>`);
+function toast(m){let t=document.getElementById("toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");t.style.cssText="position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;z-index:9;max-width:90%;text-align:center";document.body.appendChild(t)}t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",3500)}
+function speak(t){try{if(!window.speechSynthesis)return toast("Этот браузер не умеет озвучивать слова. Попробуй Chrome или Safari.");
+  const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)/g,"").split("/")[0]);u.lang="ko-KR";u.rate=.8;
+  const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace("_","-").toLowerCase().startsWith("ko"));if(v)u.voice=v;
+  else if(speechSynthesis.getVoices().length)toast("На этом устройстве нет корейского голоса. Добавь его в настройках языка и голоса.");
+  speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+let DB=null,UID=null,ON=false,OL=[];
+(async()=>{try{if(!window.claude)return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;UID=await u.id();DB=d;d.collection("scores").orderBy("best","desc").limit(10).onSnapshot(sn=>{OL=sn.docs.map(x=>x.data());ON=true;if(S.scr==="board")rating()},()=>{ON=false})}catch(e){}})();
+async function saveOn(e){if(!DB)return;try{const r=DB.doc("scores/"+UID),sn=await r.get(),o=sn.exists?sn.data():{};await r.set({name:e.n,best:Math.max(o.best||0,e.s),games:(o.games||0)+1,t:Date.now()})}catch(x){}}
+function home(msg){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value;S.scr="home";
+  app.innerHTML=`${logo()}<p class="sub">Корейский язык, уроки 0-7. Учись и попади в тройку лучших.</p>${streakLine()}
+  <label>Твоё имя<input id="nm" maxlength="16" placeholder="Например, Анна" value="${esc(S.name)}"></label>
+  <p class="lab">Выбери уроки</p>
+  <div class="chips">${L.map(l=>`<button class="chip ${S.sel.includes(l.n)?"on":""}" onclick="tg(${l.n})">${l.n}<small>${l.t}</small></button>`).join("")}</div>
+  <div class="acts">
+  <button class="act main" onclick="go('test')">Тест по словам<small>10 вопросов, серия правильных даёт бонус</small></button>
+  <button class="act" onclick="go('audio')">Аудио-тест 🔊<small>Послушай и выбери перевод</small></button>
+  <button class="act" onclick="go('pairs')">Найди пару<small>Слово и перевод</small></button>
+  <button class="act" onclick="go('build')">Собери слово<small>Из слогов по переводу</small></button>
+  <button class="act" onclick="go('duel')">Дуэль ⚔️<small>Двое по очереди</small></button>
+  <button class="act" onclick="go('boss')">Босс-битва 👾<small>Победи монстра знаниями</small></button>
+  <button class="act" onclick="go('marathon')">Марафон ♾️<small>Пока есть сердечки</small></button>
+  <button class="act" onclick="go('fall')">Падающие слова ☄️<small>Успей до земли</small></button>
+  <button class="act" onclick="go('gram')">Грамматика<small>Выбери правильную форму</small></button>
+  <button class="act" onclick="go('cards')">Карточки<small>Переворачивай и слушай</small></button>
+  <button class="act" onclick="go('theory')">Теория<small>Правила и все слова</small></button>
+  <button class="act" onclick="go('board')">Рейтинг<small>${ON?"🌐 общий, онлайн":"📱 в этом браузере"}</small></button></div>
+  <p class="msg" role="alert">${msg||""}</p>`;
+}
+function go(m){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value.trim();
+  if(["test","gram","audio","pairs","build","boss","marathon","fall"].includes(m)&&!S.name)return home("Сначала впиши своё имя, чтобы попасть в рейтинг.");
+  S.scr=m;
+  if(m==="theory")return theory();if(m==="cards")return cards();if(m==="board")return rating();if(m==="pairs")return pairs();if(m==="build")return build();if(m==="duel")return duelSetup();if(m==="marathon")return marathon();if(m==="fall")return fall();if(m==="boss")return bossNew();
+  if(m==="test"||m==="audio"){const all=uniq(L.flatMap(l=>l.v));
+    return quiz(sh(poolSel()).slice(0,10).map(w=>({q:m==="test"?w[0]:"",k:m==="test"?w[0]:"",sp:m==="audio"?w[0]:"",a:w[1],o:sh([w[1],...sh(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])])})),m==="test"?"Тест":"Аудио")}
+  const g=sh(G.filter(x=>S.sel.includes(x.l)));
+  if(!g.length)return home("Для этих уроков нет заданий по грамматике. Выбери уроки 1-7.");
+  quiz(g.slice(0,10).map(x=>({q:x.q,o:sh(x.o),a:x.a})),"Грамматика");
+}
+function theory(){
+  app.innerHTML=`${logo()}${back()}<p class="sub">Нажми на слово, чтобы услышать его.</p>`+L.filter(l=>S.sel.includes(l.n)).map(l=>`<div class="box"><h3>Урок ${l.n}. ${l.t}</h3>${l.g.map(g=>`<p><b class="ko">${esc(g[0])}</b><br>${esc(g[1])}</p>`).join("")}<ul class="words">${l.v.map(w=>`<li data-k="${esc(w[0])}" onclick="speak(this.dataset.k)"><b>${esc(w[0])}</b> <span>${esc(w[1])}</span></li>`).join("")}</ul></div>`).join("");
+}
+function cards(){C={d:sh(poolSel()),i:0,f:false};drawCard()}
+function drawCard(){
+  const w=C.d[C.i];
+  app.innerHTML=`${logo()}${back()}<p class="sub">Карточка ${C.i+1} из ${C.d.length}</p>
+  <button class="card" onclick="C.f=!C.f;drawCard()" aria-label="Перевернуть карточку">${C.f?`<span class="ru">${esc(w[1])}</span><small>нажми, чтобы вернуть</small>`:`<span class="big">${esc(w[0])}</span><small>нажми, чтобы увидеть перевод</small>`}</button>
+  <div class="row"><button class="alt" onclick="speak(C.d[C.i][0])">🔊 Послушать</button></div><div class="row spk"><button class="alt" onclick="C.i=(C.i+C.d.length-1)%C.d.length;C.f=false;drawCard()">← Назад</button><button onclick="C.i=(C.i+1)%C.d.length;C.f=false;drawCard()">Дальше →</button></div>`;
+}
+function quiz(qs,mode){Q={qs,i:0,s:0,st:0,mode,done:false};drawQ()}
+function drawQ(){
+  const q=Q.qs[Q.i];
+  app.innerHTML=`${logo()}${back()}<p class="sub">${Q.mode}: вопрос ${Q.i+1} из ${Q.qs.length}. Очки: ${Q.s}</p><div class="bar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+  <div class="q">${q.sp?`<button class="tbtn" onclick="speak(Q.qs[Q.i].sp)">🔊 Послушать ещё раз</button>`:esc(q.q)}${q.k?`<br><button class="tbtn" onclick="speak(Q.qs[Q.i].k)">🔊</button>`:""}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${esc(o)}</button>`).join("")}</div><div id="nx" style="margin-top:14px"></div>`;
+  if(q.sp)speak(q.sp);
+}
+function pick(k){
+  if(Q.done)return;Q.done=true;const q=Q.qs[Q.i],ok=q.o[k]===q.a;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(ok){Q.st++;Q.s+=10+(Q.st>=3?5:0)}else Q.st=0;
+  const last=Q.i===Q.qs.length-1;
+  document.getElementById("nx").innerHTML=`<p class="fb ${ok?"y":"n"}">${ok?(Q.st>=3?"Верно! 🔥 Серия "+Q.st+", бонус +5":"Верно! ✨"):"Не совсем. Правильно: "+esc(q.a)}</p><div class="row"><button onclick="${last?"finish()":"Q.i++;Q.done=false;drawQ()"}">${last?"Результат":"Дальше →"}</button></div>`;
+}
+function finish(){
+  const b=[...board()],e={n:S.name,s:Q.s,m:Q.mode,t:Date.now()};b.push(e);b.sort((x,y)=>y.s-x.s||x.t-y.t);
+  const top=b.slice(0,20);S.mem=top;ls("kmiso-board",top);saveOn(e);S.scr="res";
+  const r=top.indexOf(e)+1,mm={"Тест":"test","Грамматика":"gram","Аудио":"audio","Пары":"pairs","Слово":"build","Марафон":"marathon","Падают":"fall","Босс":"boss"};
+  app.innerHTML=`${logo()}<div class="res box"><p class="sub">${esc(S.name)}, твой результат</p><div class="score">${Q.s}</div><p>очков</p><p><b>${r>0?"Ты на "+r+" месте в рейтинге этого браузера":"Пока не вошёл в двадцатку"}</b></p>${DB?"<p>🌐 Лучший результат отправлен в общий рейтинг.</p>":""}
+  <div class="row"><button class="alt" onclick="home()">Домой</button><button onclick="go('${mm[Q.mode]}')">Ещё раз</button></div></div>`;
+}
+let M={};
+function pairs(){const p=sh(poolSel()).slice(0,6);M={t:sh(p.flatMap((w,i)=>[{k:i,x:w[0],ko:1},{k:i,x:w[1]}])),n:p.length,a:null,d:[],err:0,bad:[],lock:false};drawM()}
+function drawM(){
+  app.innerHTML=`${logo()}${back()}<p class="sub">Найди пары: слово и перевод. Ошибок: ${M.err}</p><div class="mg">${M.t.map((t,i)=>`<button class="tile ${t.ko?"ko":""} ${M.d.includes(t.k)?"gone":""} ${M.a===i?"sel":""} ${M.bad.includes(i)?"bad":""}" onclick="mt(${i})">${esc(t.x)}</button>`).join("")}</div>`;
+}
+function mt(i){
+  if(M.lock)return;const t=M.t[i];if(M.d.includes(t.k))return;
+  if(M.a===null){M.a=i;if(t.ko)speak(t.x);return drawM()}
+  if(M.a===i){M.a=null;return drawM()}
+  const u=M.t[M.a];
+  if(u.k===t.k&&!u.ko!==!t.ko){M.d.push(t.k);M.a=null;
+    if(M.d.length===M.n){Q={s:Math.max(0,M.n*10-M.err*5),mode:"Пары"};return finish()}
+    return drawM()}
+  M.err++;M.bad=[M.a,i];M.a=null;M.lock=true;drawM();
+  setTimeout(()=>{M.bad=[];M.lock=false;if(S.scr==="pairs")drawM()},700);
+}
+function rating(){
+  S.scr="board";const list=ON?OL.map(x=>({n:x.name||"?",s:x.best||0})):board(),m=["🥇","🥈","🥉"],p=i=>list[i]?`<b>${esc(list[i].n)}</b><span>${list[i].s} очков</span>`:`<b>—</b><span>свободно</span>`;
+  app.innerHTML=`${logo()}${back()}<h2>Рейтинг</h2><p class="sub">${ON?"🌐 Общий онлайн-рейтинг: лучшие результаты всех игроков":"📱 Рейтинг этого браузера (онлайн сейчас недоступен)"}</p>
+  <div class="pod"><div class="p2"><span class="m">${m[1]}</span>${p(1)}</div><div class="p1"><span class="m">${m[0]}</span>${p(0)}</div><div class="p3"><span class="m">${m[2]}</span>${p(2)}</div></div>
+  <ul class="list">${list.slice(3,10).map((x,i)=>`<li><span>${i+4}. ${esc(x.n)}</span><b>${x.s}</b></li>`).join("")}</ul>
+  ${ON?"":`<div class="row" style="margin-top:14px"><button class="alt" onclick="clr()">${rs?"Точно сбросить?":"Сбросить рейтинг"}</button></div>`}`;
+}
+/* ---- v3: lives+timer, build word, duel ---- */
+const TL=12;
+const tlq=()=>Q.mode==="Марафон"?Math.max(4,+(12-Q.i*8/9).toFixed(1)):TL;
+{const _h=home;home=function(m){clearTimeout(Q.to);try{cancelAnimationFrame(F.raf);clearTimeout(F.to);clearTimeout(B.to)}catch(e){}_h(m)}}
+function quiz(qs,mode){clearTimeout(Q.to);Q={qs,i:0,s:0,st:0,h:3,mode,done:false};drawQ()}
+function drawQ(){
+  const q=Q.qs[Q.i],ref=Q,i=Q.i;
+  app.innerHTML=`${logo()}${back()}<p class="sub">${Q.mode}: вопрос ${Q.i+1}${Q.mode==="Марафон"?"":" из "+Q.qs.length}. Очки: ${Q.s}. <span role="img" aria-label="Жизни">${"❤️".repeat(Q.h)}${"🖤".repeat(3-Q.h)}</span>${Q.mode==="Марафон"?" ⏱ "+tlq()+" с":""}</p><div class="bar"><i id="tm" style="width:100%;transition:width ${tlq()}s linear"></i></div>
+  <div class="q">${q.sp?`<button class="tbtn" onclick="speak(Q.qs[Q.i].sp)">🔊 Послушать ещё раз</button>`:esc(q.q)}${q.k?`<br><button class="tbtn" onclick="speak(Q.qs[Q.i].k)">🔊</button>`:""}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${esc(o)}</button>`).join("")}</div><div id="nx" style="margin-top:14px"></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById("tm");if(t&&!ref.done&&Q===ref&&Q.i===i)t.style.width="0%"}));
+  clearTimeout(Q.to);Q.to=setTimeout(()=>{if(Q===ref&&Q.i===i&&!Q.done)pick(-1)},tlq()*1000);
+  if(q.sp)speak(q.sp);
+}
+function pick(k){
+  if(Q.done)return;Q.done=true;clearTimeout(Q.to);const q=Q.qs[Q.i],ok=k>=0&&q.o[k]===q.a;
+  const t=document.getElementById("tm");if(t){const w=getComputedStyle(t).width;t.style.transition="none";t.style.width=w}
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(ok){Q.st++;Q.s+=10+(Q.st>=3?5:0)}else{Q.st=0;Q.h--}
+  const over=Q.h<=0,last=over||Q.i===Q.qs.length-1;
+  const msg=ok?(Q.st>=3?"Верно! 🔥 Серия "+Q.st+", бонус +5":"Верно! ✨"):(k<0?"Время вышло ⏰ Правильно: ":"Не совсем. Правильно: ")+esc(q.a)+(over?" 💔 Сердечки закончились":"");
+  document.getElementById("nx").innerHTML=`<p class="fb ${ok?"y":"n"}">${msg}</p><div class="row"><button onclick="${last?"finish()":"Q.i++;Q.done=false;drawQ()"}">${last?"Результат":"Дальше →"}</button></div>`;
+}
+let W={};
+function build(){
+  const p=sh(poolSel().filter(w=>/^[가-힣]{2,5}$/.test(w[0]))).slice(0,8);
+  if(p.length<3)return home("Для этих уроков мало слов для сборки. Выбери ещё уроки.");
+  W={p,i:0,s:0,err:0,lock:false};nextW();
+}
+function nextW(){
+  const ch=[...W.p[W.i][0]],pool=[...new Set(L.flatMap(l=>l.v).filter(x=>/^[가-힣]+$/.test(x[0])).flatMap(x=>[...x[0]]))].filter(c=>!ch.includes(c));
+  W.t=sh([...ch,...sh(pool).slice(0,2)]);W.u=[];W.ok=false;W.lock=false;drawW();
+}
+function drawW(msg){
+  const w=W.p[W.i];
+  app.innerHTML=`${logo()}${back()}<p class="sub">Собери слово ${W.i+1} из ${W.p.length}. Очки: ${W.s}</p><div class="bar"><i style="width:${W.i/W.p.length*100}%"></i></div>
+  <p class="lab" style="text-align:center;font-size:24px">${esc(w[1])}</p>
+  <div class="q" style="min-height:64px">${W.u.map(i=>esc(W.t[i])).join("")||"…"}</div>
+  <div class="mg">${W.t.map((c,i)=>`<button class="tile ko ${W.u.includes(i)?"gone":""}" onclick="wt(${i})">${esc(c)}</button>`).join("")}</div>
+  <p class="fb ${W.ok?"y":"n"}" style="margin-top:12px">${msg||""}</p>
+  <div class="row"><button class="alt" onclick="wb()">⌫ Стереть</button><button class="alt" onclick="speak(W.p[W.i][0])">🔊 Подсказка</button></div>
+  ${W.ok?`<div class="row" style="margin-top:10px"><button onclick="wn()">${W.i===W.p.length-1?"Результат":"Дальше →"}</button></div>`:""}`;
+}
+function wt(i){
+  if(W.lock||W.ok||W.u.includes(i))return;W.u.push(i);const w=W.p[W.i][0];
+  if(W.u.length<w.length)return drawW();
+  if(W.u.map(j=>W.t[j]).join("")===w){W.ok=true;W.s+=Math.max(0,10-5*W.err);speak(w);return drawW("Верно! ✨")}
+  W.err++;W.lock=true;drawW("Не то, попробуй ещё");
+  setTimeout(()=>{W.u=[];W.lock=false;if(S.scr==="build")drawW()},800);
+}
+function wb(){if(W.lock||W.ok)return;W.u.pop();drawW()}
+function wn(){if(W.i===W.p.length-1){Q={s:W.s,mode:"Слово"};return finish()}W.i++;W.err=0;nextW()}
+let D={};
+function duelSetup(msg){
+  S.scr="duel";
+  app.innerHTML=`${logo()}${back()}<h2>Дуэль ⚔️</h2><p class="sub">Двое играют на одном телефоне и отвечают по очереди. Слова берутся из выбранных на главной уроков.</p><label>Игрок 1<input id="d1" maxlength="12" placeholder="Анна" value="${esc(S.name)}"></label><label style="margin-top:10px">Игрок 2<input id="d2" maxlength="12" placeholder="Дана"></label><p class="msg" role="alert">${msg||""}</p><div class="row"><button onclick="duelStart()">Начать дуэль</button></div>`;
+}
+function duelStart(){
+  const a=document.getElementById("d1").value.trim(),b=document.getElementById("d2").value.trim();
+  if(!a||!b)return duelSetup("Впишите оба имени.");
+  S.name=a;duelNew(a,b);
+}
+function duelNew(a,b){
+  const all=uniq(L.flatMap(l=>l.v));
+  D={n:[a,b],s:[0,0],i:0,done:false,qs:sh(poolSel()).slice(0,10).map(w=>({q:w[0],a:w[1],o:sh([w[1],...sh(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])])}))};
+  drawD();
+}
+function drawD(){
+  const q=D.qs[D.i],p=D.i%2;
+  app.innerHTML=`${logo()}${back()}<div class="pod" style="grid-template-columns:1fr 1fr"><div class="${p?"":"p1"}"><b>${esc(D.n[0])}</b><span>${D.s[0]} очков</span></div><div class="${p?"p1":""}"><b>${esc(D.n[1])}</b><span>${D.s[1]} очков</span></div></div>
+  <p class="sub" style="text-align:center">Вопрос ${D.i+1} из ${D.qs.length}. Ход: <b>${esc(D.n[p])}</b></p>
+  <div class="q">${esc(q.q)}<br><button class="tbtn" onclick="speak(D.qs[D.i].q)">🔊</button></div>
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="dp(${k})">${esc(o)}</button>`).join("")}</div><div id="nx" style="margin-top:14px"></div>`;
+}
+function dp(k){
+  if(D.done)return;D.done=true;const q=D.qs[D.i],p=D.i%2,ok=q.o[k]===q.a;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(ok)D.s[p]+=10;const last=D.i===D.qs.length-1;
+  document.getElementById("nx").innerHTML=`<p class="fb ${ok?"y":"n"}">${ok?"Верно! ✨":"Не совсем. Правильно: "+esc(q.a)}</p><div class="row"><button onclick="${last?"dend()":"D.i++;D.done=false;drawD()"}">${last?"Итог":"Дальше, ход: "+esc(D.n[(D.i+1)%2])}</button></div>`;
+}
+function dend(){
+  const [a,b]=D.s,w=a===b?"Ничья! 🤝":"Победил(а) "+esc(D.n[a>b?0:1])+" 🏆";
+  app.innerHTML=`${logo()}<div class="res box"><h2>${w}</h2><div class="score">${a} : ${b}</div><p>${esc(D.n[0])} и ${esc(D.n[1])}</p><div class="row"><button class="alt" onclick="home()">Домой</button><button onclick="duelNew(D.n[0],D.n[1])">Реванш</button></div></div>`;
+}
+/* ---- v4: streak, marathon, falling words, boss ---- */
+document.head.insertAdjacentHTML("beforeend",`<style>.fallbox{position:relative;height:260px;background:var(--card);border-radius:22px;box-shadow:0 4px 0 var(--soft);overflow:hidden;margin:10px 0 14px}.fallbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--no)}.fw{position:absolute;top:0;left:0;right:0;margin:0 auto;width:max-content;max-width:90%;text-align:center;background:var(--ac);color:#fff;border-radius:16px;padding:8px 18px;font:700 26px 'Gowun Dodum',sans-serif;will-change:transform}:root[data-theme=moon] .fw{color:#14122b}.boss{text-align:center}.be{font-size:84px;line-height:1.1}.be.hit{animation:shk .4s}@keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}.hpbar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0}.hpbar i{display:block;height:100%;background:var(--no);transition:width .4s}@media (prefers-reduced-motion:reduce){.be.hit{animation:none}.hpbar i{transition:none}}</style>`);
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let DAYS=[];
+const days=()=>ls("kmiso-days")||DAYS;
+function markDay(){const t=dk(new Date()),a=days();if(a.includes(t))return;DAYS=[...a,t].slice(-60);ls("kmiso-days",DAYS)}
+function streak(){const a=days();let d=new Date(),n=0;if(!a.includes(dk(d)))d.setDate(d.getDate()-1);while(a.includes(dk(d))){n++;d.setDate(d.getDate()-1)}return n}
+const dn=n=>n%10===1&&n%100!==11?"день":([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"дня":"дней");
+function streakLine(){
+  const a=days(),n=streak(),t=dk(new Date());let dots="";
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);dots+=(a.includes(dk(d))?"🔥":"○")+" "}
+  return `<div class="box" style="padding:10px 14px"><b>🔥 Серия: ${n} ${dn(n)} подряд</b><br><span role="img" aria-label="Игровые дни за последнюю неделю">${dots}</span><br><small>${a.includes(t)?"Сегодня уже сыграно. Так держать!":"Сыграй сегодня, чтобы "+(n?"продолжить серию":"начать серию")}</small></div>`;
+}
+{const _f=finish;finish=function(){markDay();const note=Q.note;_f();if(note){const r=document.querySelector(".res");if(r)r.insertAdjacentHTML("afterbegin",`<h2>${esc(note)}</h2>`)}}}
+{const _d=dend;dend=function(){markDay();_d()}}
+function marathon(){
+  const all=uniq(L.flatMap(l=>l.v)),p=poolSel(),qs=[];
+  for(let r=0;r<8&&qs.length<80;r++)sh(p).forEach(w=>qs.push({q:w[0],k:w[0],a:w[1],o:sh([w[1],...sh(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])])}));
+  quiz(qs.slice(0,80),"Марафон");
+}
+let F={};
+function fall(){
+  const all=uniq(L.flatMap(l=>l.v)),ws=[];
+  for(let r=0;r<4&&ws.length<20;r++)sh(poolSel()).forEach(w=>{if(ws.length<20)ws.push(w)});
+  F={ws,all,i:0,s:0,h:3,dur:9000,lock:false};drawF();
+}
+function drawF(){
+  cancelAnimationFrame(F.raf);clearTimeout(F.to);const w=F.ws[F.i];
+  F.o=sh([w[1],...sh(F.all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])]);F.lock=false;
+  app.innerHTML=`${logo()}${back()}<p class="sub">Падающие слова: ${F.i+1} из ${F.ws.length}. Очки: ${F.s}. <span role="img" aria-label="Жизни">${"❤️".repeat(F.h)}${"🖤".repeat(3-F.h)}</span></p>
+  <div class="fallbox" id="fbx"><div class="fw" id="fw">${esc(w[0])}</div></div>
+  <div class="opts">${F.o.map((o,k)=>`<button class="opt" onclick="fp(${k})">${esc(o)}</button>`).join("")}</div><div id="ff" style="margin-top:12px"></div>`;
+  speak(w[0]);F.t0=performance.now();
+  const box=document.getElementById("fbx"),el=document.getElementById("fw");
+  const step=t=>{if(S.scr!=="fall"||F.lock||!document.getElementById("fw"))return;const k=Math.min(1,(t-F.t0)/F.dur);el.style.transform="translateY("+k*(box.clientHeight-el.offsetHeight)+"px)";if(k>=1)return fres(-1);F.raf=requestAnimationFrame(step)};
+  F.raf=requestAnimationFrame(step);
+}
+function fp(k){if(!F.lock)fres(k)}
+function fres(k){
+  F.lock=true;cancelAnimationFrame(F.raf);const w=F.ws[F.i],ok=k>=0&&F.o[k]===w[1],prog=(performance.now()-F.t0)/F.dur;
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(F.o[j]===w[1])b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  if(ok)F.s+=10+(prog<.5?5:0);else F.h--;
+  F.dur=Math.max(4000,F.dur-250);
+  const end=F.h<=0||F.i>=F.ws.length-1;
+  document.getElementById("ff").innerHTML=`<p class="fb ${ok?"y":"n"}">${ok?(prog<.5?"Быстро! ⚡ +5":"Верно! ✨"):(k<0?"Слово упало 💥":"Не то.")+" Правильно: "+esc(w[1])}${F.h<=0?" 💔 Сердечки закончились":""}</p>`+(ok&&!end?"":`<div class="row"><button onclick="fnext()">${end?"Результат":"Дальше →"}</button></div>`);
+  if(ok&&!end)F.to=setTimeout(()=>{if(S.scr==="fall")fnext()},700);
+}
+function fnext(){
+  clearTimeout(F.to);
+  if(F.h<=0||F.i>=F.ws.length-1){Q={s:F.s,mode:"Падают"};return finish()}
+  F.i++;drawF();
+}
+const BOSS={0:["👻","Призрак хангыля"],1:["🐉","Дракон приветствий"],2:["🦊","Лис-кумихо"],3:["🐯","Тигр будней"],4:["🐙","Осьминог дат"],5:["🦄","Единорог выходных"],6:["🐺","Волк времени"],7:["👹","Токкэби семьи"]};
+let B={};
+function bossNew(){
+  const n=Math.max(...S.sel),all=uniq(L.flatMap(l=>l.v)),p=poolSel(),g=G.filter(x=>S.sel.includes(x.l)),qs=[];
+  for(let r=0;r<6&&qs.length<30;r++){const gg=sh(g);sh(p).forEach((w,i)=>{qs.push({q:w[0],k:w[0],a:w[1],o:sh([w[1],...sh(all.filter(x=>x[1]!==w[1])).slice(0,3).map(x=>x[1])])});if(gg[i])qs.push({q:gg[i].q,a:gg[i].a,o:sh(gg[i].o)})})}
+  B={qs:qs.slice(0,30),i:0,hp:100,h:3,st:0,hits:0,n,done:false};drawB();
+}
+function drawB(){
+  const q=B.qs[B.i],bs=BOSS[B.n],ref=B,i=B.i;B.done=false;
+  app.innerHTML=`${logo()}${back()}<div class="boss"><div class="be" id="be">${bs[0]}</div><b>${bs[1]}</b><div class="hpbar"><i style="width:${B.hp}%"></i></div><small id="hpt">Здоровье босса: ${B.hp}</small></div>
+  <p class="sub" style="text-align:center">Твои жизни: <span role="img" aria-label="Жизни">${"❤️".repeat(B.h)}${"🖤".repeat(3-B.h)}</span>${B.st>=2?" · 🔥 следующий удар критический":""}</p>
+  <div class="bar"><i id="tm" style="width:100%;transition:width ${TL}s linear"></i></div>
+  <div class="q">${esc(q.q)}${q.k?`<br><button class="tbtn" onclick="speak(B.qs[B.i].k)">🔊</button>`:""}</div>
+  <div class="opts">${q.o.map((o,k)=>`<button class="opt" onclick="bp(${k})">${esc(o)}</button>`).join("")}</div><div id="nx" style="margin-top:14px"></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t=document.getElementById("tm");if(t&&B===ref&&!ref.done&&B.i===i)t.style.width="0%"}));
+  clearTimeout(B.to);B.to=setTimeout(()=>{if(B===ref&&B.i===i&&!B.done)bp(-1)},TL*1000);
+}
+function bp(k){
+  if(B.done)return;B.done=true;clearTimeout(B.to);const q=B.qs[B.i],ok=k>=0&&q.o[k]===q.a;
+  const t=document.getElementById("tm");if(t){const w=getComputedStyle(t).width;t.style.transition="none";t.style.width=w}
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.a)b.classList.add("ok");else if(j===k)b.classList.add("no")});
+  let msg;
+  if(ok){B.st++;B.hits++;const dmg=B.st>=3?30:20;B.hp=Math.max(0,B.hp-dmg);msg=(B.st>=3?"Критический удар! 🔥 ":"Удар! ⚔️ ")+"−"+dmg;
+    document.getElementById("be").classList.add("hit");document.querySelector(".hpbar i").style.width=B.hp+"%";document.getElementById("hpt").textContent="Здоровье босса: "+B.hp}
+  else{B.st=0;B.h--;msg=(k<0?"Время вышло ⏰ ":"Босс ударил 💥 ")+"Правильно: "+esc(q.a)}
+  const win=B.hp<=0,lose=B.h<=0||(!win&&B.i>=B.qs.length-1),fin=win||lose;
+  document.getElementById("nx").innerHTML=`<p class="fb ${ok?"y":"n"}">${msg}${win?" 🎉":""}${B.h<=0?" 💔":""}</p><div class="row"><button onclick="${fin?"bend("+win+")":"B.i++;drawB()"}">${fin?"Итог":"Дальше →"}</button></div>`;
+}
+function bend(win){
+  const bs=BOSS[B.n];Q={s:B.hits*10+B.h*20+(win?50:0),mode:"Босс",note:win?bs[1]+" повержен(а)! 🎉":"Босс победил. Попробуй ещё раз!"};finish();
+}
+/* ---- v5: redesign, bottom tabs, vocabulary, history ---- */
+document.head.insertAdjacentHTML("beforeend",`<style>
+:root{--bg:#fff6ef;--bg2:#ffe6da;--card:#fffdfb;--ink:#1f2340;--mut:#7b7f96;--ac:#ff7660;--ac2:#d8503c;--soft:#f1ded4;--hero:linear-gradient(135deg,#252a4d,#3b4a78 62%,#6b5373)}
+:root[data-theme=moon]{--bg:#12142b;--bg2:#1c2046;--card:#1a1d3a;--ink:#edf0ff;--mut:#a3a9cf;--ac:#b9a7ff;--ac2:#ffd98a;--soft:#2c3163;--hero:linear-gradient(135deg,#0d0f26,#2b2f66 62%,#4a3c75)}
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--hero);border-radius:34px;padding:22px 22px 26px;margin:14px 0;box-shadow:0 18px 36px #2a2f5a33}
+.hero::after{content:"한글";position:absolute;right:-4px;bottom:-30px;font-size:120px;font-weight:900;opacity:.13;transform:rotate(-8deg);font-family:'Gowun Dodum',sans-serif;pointer-events:none}
+.hero h2{font-size:30px;line-height:1.18;margin:12px 0 6px}
+.hero p{margin:0;opacity:.88}
+.pill{display:inline-block;background:#ffffff29;border-radius:999px;padding:6px 14px;font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.sec{background:var(--card);border:1px solid var(--soft);border-radius:30px;padding:20px;margin:14px 0;box-shadow:0 10px 28px #c9a48e1f}
+.kick{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.sechead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
+.sechead h3{margin:0;font-size:24px}
+.cnt{background:var(--soft);border-radius:999px;padding:7px 14px;font-weight:900;font-size:14px;white-space:nowrap}
+.sec input{margin-top:10px}
+.chip{text-align:left;padding:12px 14px;border-radius:22px}
+.chip b{display:block;font-size:22px}
+.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chip{min-width:0}.chip{padding:10px 7px 10px 10px}.chip small{font-size:10.5px;overflow-wrap:break-word;letter-spacing:-.3px}.msg:empty{display:none}.msg{min-height:0}
+.qk{font:700 26px/1.3 'Gowun Dodum','Nunito',sans-serif;margin:8px 0}
+.quote{background:linear-gradient(135deg,var(--card),var(--bg2))}
+.quote p{color:var(--mut);margin:0 0 12px}
+.cta{background:var(--ac);color:#fff;border-radius:22px;padding:14px 22px;font-weight:900;font-size:17px;box-shadow:0 5px 0 var(--ac2);margin:6px 0 16px}
+:root[data-theme=moon] .cta{color:#14122b}
+.lnk{color:var(--ac2);font-weight:900;text-decoration:underline;padding:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--bg2);border-radius:22px;padding:16px 6px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--mut)}
+.vr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.vr b{display:block;font-size:20px}
+.vr span{color:var(--mut);font-size:14px}
+.spkb{width:56px;height:52px;border-radius:18px;border:1px solid var(--soft);background:var(--card);flex:none;font-size:18px}
+.alt2{margin-top:14px;background:var(--soft);border-radius:18px;padding:12px 16px;font-weight:900;width:100%}
+.act{border:1px solid var(--soft)}
+.list li small{color:var(--mut)}
+:root[data-theme=moon] .row button.alt{color:var(--ink)}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100% - 24px));display:none;justify-content:space-between;background:var(--card);border:1px solid var(--soft);border-radius:26px;padding:8px;box-shadow:0 14px 34px #2a2f5a2e;z-index:20}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:18px;font-weight:800;font-size:12px;color:var(--mut)}
+#nav button span{font-size:20px;line-height:1.15;font-family:'Gowun Dodum','Nunito',sans-serif}
+#nav button[aria-current=page]{background:var(--soft);color:var(--ink)}
+</style>`);
+const PH=[["천천히, 하지만 꾸준히","Медленно, но постоянно — лучший темп для учёбы."],["시작이 반이다","Начало — это уже половина дела."],["꾸준함이 실력이야","Постоянство превращается в навык."],["한 걸음씩 가요","Идём шаг за шагом."],["오늘도 화이팅!","И сегодня — вперёд!"],["실수해도 괜찮아요","Ошибаться — нормально."],["작은 노력이 큰 변화를 만들어요","Маленькие усилия создают большие перемены."]];
+const pl=(n,f)=>n%10===1&&n%100!==11?f[0]:([2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?f[1]:f[2]);
+const TABS=[["home","🏠","Главная"],["practice","🎮","Практика"],["vocab","가","Словарь"],["board","🏆","История"]];
+document.body.insertAdjacentHTML("beforeend",`<nav id="nav" aria-label="Основное меню">${TABS.map(t=>`<button onclick="tab('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join("")}</nav>`);
+function tab(t){t==="home"?home():t==="practice"?practice():t==="vocab"?vocab():hist()}
+function syncNav(){
+  const nv=document.getElementById("nav");if(!nv)return;const i=TABS.findIndex(t=>t[0]===S.scr);
+  nv.style.display=i>-1?"flex":"none";app.style.paddingBottom=i>-1?"110px":"40px";
+  document.querySelectorAll("#nav button").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+}
+if(typeof MutationObserver!=="undefined")new MutationObserver(syncNav).observe(app,{childList:true});
+function home(msg){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value;S.scr="home";
+  const ph=PH[new Date().getDate()%PH.length];
+  app.innerHTML=`${logo()}
+  <section class="hero"><span class="pill">Твоя корейская студия</span><h2>Маленький шаг —<br>큰 성장, большой рост</h2><p>Уроки 0-7 · учись в своём ритме</p></section>
+  <section class="sec"><div class="kick">Профиль ученика</div><input id="nm" maxlength="16" placeholder="Твоё имя, например Анна" value="${esc(S.name)}" aria-label="Твоё имя"><p class="msg" role="alert">${msg||""}</p></section>
+  <section class="sec"><div class="kick">Твой маршрут</div><div class="sechead"><h3>Выбери уроки</h3><span class="cnt">${S.sel.length} выбрано</span></div>
+  <div class="chips">${L.map(l=>`<button class="chip ${S.sel.includes(l.n)?"on":""}" onclick="tg(${l.n})"><b>${String(l.n).padStart(2,"0")}</b><small>${l.t}</small></button>`).join("")}</div></section>
+  ${streakLine()}
+  <section class="sec quote"><div class="kick">Фраза на сегодня</div><div class="qk">${esc(ph[0])}</div><p>${esc(ph[1])}</p><button class="tbtn" data-k="${esc(ph[0])}" onclick="speak(this.dataset.k)">🔊 Послушать</button></section>
+  <button class="cta" onclick="practice()">Выбрать занятие →</button>`;
+}
+function practice(){
+  const nm=document.getElementById("nm");if(nm)S.name=nm.value;S.scr="practice";
+  const n=poolSel().length;
+  app.innerHTML=`${logo()}<section class="hero"><span class="pill">Практика</span><h2>Как потренируемся?</h2><p>Выбери режим — прогресс сохранится здесь.</p></section>
+  <p class="sub">Уроки: ${[...S.sel].sort((a,b)=>a-b).join(", ")} · ${n} ${pl(n,["слово","слова","слов"])}. <button class="lnk" onclick="home()">Изменить</button></p>
+  <div class="acts">
+  <button class="act main" onclick="go('test')">Тест по словам →<small>10 вопросов · серия приносит бонус</small></button>
+  <button class="act" onclick="go('audio')">Аудио-тест 🔊<small>Узнай слово на слух</small></button>
+  <button class="act" onclick="go('pairs')">Найди пару<small>Соедини слово и перевод</small></button>
+  <button class="act" onclick="go('build')">Собери слово<small>Сложи слоги по подсказке</small></button>
+  <button class="act" onclick="go('gram')">Грамматика<small>Выбери верную форму</small></button>
+  <button class="act" onclick="go('boss')">Босс-битва 👾<small>Победи монстра знаниями</small></button>
+  <button class="act" onclick="go('marathon')">Марафон ♾️<small>Время всё меньше</small></button>
+  <button class="act" onclick="go('fall')">Падающие слова ☄️<small>Успей до земли</small></button>
+  <button class="act" onclick="go('duel')">Дуэль ⚔️<small>Двое по очереди</small></button>
+  <button class="act" onclick="go('cards')">Карточки<small>Переворачивай и слушай</small></button></div>`;
+}
+function vocab(){
+  S.scr="vocab";
+  app.innerHTML=`${logo()}<section class="sec"><div class="sechead"><h3>Словарь</h3><span class="cnt" id="vc"></span></div>
+  <input id="vs" placeholder="Найти слово или перевод..." oninput="vf(this.value)" aria-label="Поиск по словарю"><div id="vl"></div>
+  <button class="alt2" onclick="go('theory')">Правила и теория →</button></section>`;
+  vf("");
+}
+function vf(q){
+  q=q.trim().toLowerCase();const w=poolSel().filter(x=>!q||x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q));
+  document.getElementById("vc").textContent=w.length+" "+pl(w.length,["слово","слова","слов"]);
+  document.getElementById("vl").innerHTML=w.map(x=>`<div class="vr"><div><b class="ko">${esc(x[0])}</b><span>${esc(x[1])}</span></div><button class="spkb" data-k="${esc(x[0])}" onclick="speak(this.dataset.k)" aria-label="Послушать">🔊</button></div>`).join("")||`<p class="sub">Ничего не найдено.</p>`;
+}
+let HIST=[],hs=false;
+{const _f2=finish;finish=function(){const e={n:S.name,s:Q.s,m:Q.mode,t:Date.now()};HIST=[...(ls("kmiso-hist")||HIST),e].slice(-50);ls("kmiso-hist",HIST);_f2()}}
+function podium(){
+  const list=ON?OL.map(x=>({n:x.name||"?",s:x.best||0})):board(),m=["🥇","🥈","🥉"],p=i=>list[i]?`<b>${esc(list[i].n)}</b><span>${list[i].s} очков</span>`:`<b>—</b><span>свободно</span>`;
+  return `<p class="sub">${ON?"🌐 Общий онлайн-рейтинг: лучшие результаты всех игроков":"📱 Рейтинг этого браузера (онлайн сейчас недоступен)"}</p>
+  <div class="pod"><div class="p2"><span class="m">${m[1]}</span>${p(1)}</div><div class="p1"><span class="m">${m[0]}</span>${p(0)}</div><div class="p3"><span class="m">${m[2]}</span>${p(2)}</div></div>
+  <ul class="list">${list.slice(3,10).map((x,i)=>`<li><span>${i+4}. ${esc(x.n)}</span><b>${x.s}</b></li>`).join("")}</ul>`;
+}
+function hist(){
+  S.scr="board";const h=ls("kmiso-hist")||HIST,n=h.length,best=n?Math.max(...h.map(x=>x.s)):0,avg=n?Math.round(h.reduce((a,x)=>a+x.s,0)/n):0;
+  app.innerHTML=`${logo()}<section class="hero"><span class="pill">Твой прогресс</span><h2>꾸준함이 실력이야</h2><p>Постоянство превращается в навык.</p></section>
+  <div class="stats"><div class="stat"><b>${n}</b><span>раундов</span></div><div class="stat"><b>${best}</b><span>лучший счёт</span></div><div class="stat"><b>${avg}</b><span>средний счёт</span></div></div>
+  <section class="sec"><div class="sechead"><h3>Рейтинг 🏆</h3></div>${podium()}${ON?"":`<div class="row" style="margin-top:12px"><button class="alt" onclick="clr()">${rs?"Точно сбросить?":"Сбросить рейтинг"}</button></div>`}</section>
+  <section class="sec"><div class="sechead"><h3>История занятий</h3><button class="tbtn" onclick="clh()">${hs?"Точно очистить?":"Очистить"}</button></div>
+  ${n?`<ul class="list">${h.slice(-10).reverse().map(x=>`<li><span>${esc(x.m)} · ${esc(x.n)}<br><small>${new Date(x.t).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}</small></span><b>${x.s}</b></li>`).join("")}</ul>`:`<p class="sub" style="text-align:center">Здесь появятся результаты тестов и упражнений.<br>Сделай первый раунд — начнём вести историю 🌱</p>`}</section>`;
+}
+function clh(){if(!hs){hs=true;return hist()}hs=false;HIST=[];ls("kmiso-hist",[]);hist()}
+function rating(){hist()}
+home();
+</script>
+</body>
+</html>
